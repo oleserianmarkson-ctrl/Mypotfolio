@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markson Oleserian — Blind Technology Expert, NVDA Accessibility Tester &amp; Author</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter and Newsreader fonts for high-clarity editorial typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            canvas: '#090c12',
+            panel: '#101520',
+            panelRaised: '#171f2f',
+            accent: '#fbbf24',
+            accentHover: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* High-contrast base styling and visible keyboard focus indicators */
+    body {
+      background-color: #090c12;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 2px;
+    }
+
+    .surface-card {
+      background-color: #101520;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .surface-card:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Skip-to-Content Link for Keyboard and Screen Reader Users -->
+  <a
+    href="#main-content"
+    class="sr-only fixed left-4 top-4 z-50 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg focus:not-sr-only"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-canvas/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 rounded-xl py-1 pr-2 text-white">
+        <span
+          aria-hidden="true"
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/15 font-serif text-lg font-semibold text-amber-300 ring-1 ring-amber-400/40"
+        >
+          MO
+        </span>
+        <div>
+          <span class="block text-sm font-bold tracking-tight text-white sm:text-base">Markson Oleserian</span>
+          <span class="block text-xs text-slate-300">Assistive Tech &bull; NVDA QA &bull; Author</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden items-center gap-5 text-sm font-medium text-slate-200 md:flex">
+        <a href="#about" class="rounded-lg px-2.5 py-1.5 transition hover:bg-panelRaised hover:text-amber-300">About</a>
+        <a href="#technology" class="rounded-lg px-2.5 py-1.5 transition hover:bg-panelRaised hover:text-amber-300">Tech &amp; NVDA</a>
+        <a href="#authorship" class="rounded-lg px-2.5 py-1.5 transition hover:bg-panelRaised hover:text-amber-300">Authorship</a>
+        <a
+          href="#contact"
+          class="rounded-xl bg-amber-400 px-4 py-2 font-semibold text-slate-950 transition hover:bg-amber-300"
+        >
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Navigation Toggle -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        aria-label="Toggle navigation menu"
+        class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-panel px-3.5 py-2.5 text-sm font-semibold text-white transition hover:border-amber-400 md:hidden"
+      >
+        <span id="mobileMenuLabel">Menu</span>
+        <svg id="menuIconOpen" aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" aria-hidden="true" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <nav id="mobileNav" aria-label="Mobile navigation" class="hidden border-t border-slate-800 bg-panel px-4 py-4 md:hidden">
+      <ul class="flex flex-col space-y-2 text-sm font-medium text-slate-100">
+        <li>
+          <a href="#about" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 transition hover:bg-panelRaised hover:text-amber-300">
+            About &amp; Vision
+          </a>
+        </li>
+        <li>
+          <a href="#technology" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 transition hover:bg-panelRaised hover:text-amber-300">
+            Technology &amp; NVDA Accessibility
+          </a>
+        </li>
+        <li>
+          <a href="#authorship" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 transition hover:bg-panelRaised hover:text-amber-300">
+            Authorship &amp; Books
+          </a>
+        </li>
+        <li class="pt-1">
+          <a
+            href="#contact"
+            class="mobile-nav-link block rounded-xl bg-amber-400 px-4 py-3 text-center font-bold text-slate-950 transition hover:bg-amber-300"
+          >
+            Contact Markson
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero & About Section -->
+    <section id="top" aria-labelledby="hero-heading" class="border-b border-slate-800 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <!-- Hero Main Column -->
+          <div class="space-y-6 lg:col-span-8">
+            <p class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <span aria-hidden="true" class="h-2 w-2 rounded-full bg-amber-400"></span>
+              Blind Technology Expert &bull; NVDA Tester &bull; Author &bull; Student in Kenya
+            </p>
+
+            <h1 id="hero-heading" class="font-serif text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Markson Oleserian: Precision in <span class="italic text-amber-300">Assistive Tech</span>, clarity on the page.
+            </h1>
+
+            <p class="max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              I am a blind technology specialist, web accessibility tester using <strong class="font-semibold text-white">NVDA screen readers</strong>, author writing books including <em class="text-amber-200">The Night Before the Dawn</em>, and currently a <strong class="font-semibold text-white">student in Kenya</strong>. I approach life and work with sharp focus, discipline, and determination—ready to take on the world and build digital experiences that work for everyone.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 sm:gap-4">
+              <a
+                href="#technology"
+                class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+              >
+                Explore NVDA &amp; Tech Testing
+              </a>
+              <a
+                href="#authorship"
+                class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-panelRaised px-5 py-3 text-sm font-semibold text-white transition hover:border-amber-400 hover:text-amber-300"
+              >
+                Read About My Books
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-panel px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-amber-400 hover:text-amber-300"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Profile Summary Card -->
+          <aside aria-label="At-a-glance profile" class="surface-card rounded-3xl p-6 lg:col-span-4">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-amber-300">At a Glance</h2>
+            <dl class="mt-4 space-y-4 text-sm">
+              <div class="border-b border-slate-800 pb-3">
+                <dt class="font-semibold text-slate-400">Technology &amp; QA</dt>
+                <dd class="mt-1 font-medium text-white">Blind tech expert &amp; NVDA screen reader tester</dd>
+              </div>
+              <div class="border-b border-slate-800 pb-3">
+                <dt class="font-semibold text-slate-400">Authorship</dt>
+                <dd class="mt-1 font-medium text-white">Author of <em>The Night Before the Dawn</em> &amp; more</dd>
+              </div>
+              <div class="border-b border-slate-800 pb-3">
+                <dt class="font-semibold text-slate-400">Education</dt>
+                <dd class="mt-1 font-medium text-white">Currently a student in Kenya</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-slate-400">Mindset</dt>
+                <dd class="mt-1 font-medium text-amber-200">Focused, driven, and ready to kick the world</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- Detailed About Sub-band -->
+        <div id="about" class="mt-14 grid grid-cols-1 gap-6 border-t border-slate-800 pt-12 md:grid-cols-3">
+          <div class="surface-card rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-white">Lived Expertise in Tech</h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Being blind gives me a direct, practical command of assistive technologies, keyboard navigation, and non-visual workflows. I do not guess how a screen reader behaves—I test real interfaces every day.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-white">Student in Kenya</h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Studying in Kenya shapes my resilience, adaptability, and perspective. Balancing academic growth with writing and technical testing sharpens my discipline and keeps me grounded in real-world problem solving.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-white">Focused &amp; Ready for the World</h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              I am intensely focused on my goals—building a strong body of books, helping teams ship genuinely accessible products, and stepping into global opportunities with readiness and drive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expanded Technology & Accessibility Section -->
+    <section id="technology" aria-labelledby="tech-heading" class="border-b border-slate-800 bg-panel/50 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Technology &amp; Web Accessibility</p>
+            <h2 id="tech-heading" class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+              Real-world NVDA screen reader testing &amp; inclusive digital quality.
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-200">
+              Automated scanners catch only a fraction of accessibility barriers. Tech teams, founders, and product builders work with me to uncover friction that real screen-reader and keyboard users experience on live websites and web apps.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            class="inline-flex shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+          >
+            Book an Accessibility Review
+          </a>
+        </div>
+
+        <!-- Core Testing & Technical Capabilities Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="surface-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-amber-300">NVDA Screen Reader Workflows</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-200">
+              End-to-end testing using NVDA browse and focus modes across navigation menus, forms, modals, tables, live regions, and dynamic content updates.
+            </p>
+          </article>
+
+          <article class="surface-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-amber-300">Keyboard-Only Navigation Audits</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-200">
+              Verifying logical tab order, visible focus indicators, keyboard traps, skip links, and full interactive functionality without relying on a mouse.
+            </p>
+          </article>
+
+          <article class="surface-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-amber-300">Semantic HTML &amp; ARIA Checks</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-200">
+              Inspecting native HTML elements, accessible names and descriptions, button vs. link usage, error announcements, and clean ARIA roles that do not confuse assistive tech.
+            </p>
+          </article>
+
+          <article class="surface-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-amber-300">Heading &amp; Landmark Hierarchy</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-200">
+              Testing how quickly users can scan and jump around pages using landmarks (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-amber-200">main</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-amber-200">nav</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-amber-200">header</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-amber-200">footer</code>) and logical heading levels.
+            </p>
+          </article>
+
+          <article class="surface-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-amber-300">Practical Inclusive Design Feedback</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-200">
+              Actionable, developer-friendly bug reports with steps to reproduce, observed NVDA speech/behavior, user impact, and clear fixes your engineers can apply fast.
+            </p>
+          </article>
+
+          <article class="surface-card rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-amber-300">Assistive Tech &amp; Digital Fluency</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-200">
+              Strong everyday command of modern digital tools, web workflows, and assistive technologies—bringing both technical sharpness and authentic user insight to your team.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Audit Focus Explorer for Tech Teams -->
+        <div class="surface-card mt-10 rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col justify-between gap-4 border-b border-slate-800 pb-5 sm:flex-row sm:items-center">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Interactive Audit Checklist</span>
+              <h3 class="mt-1 text-xl font-bold text-white">What I Check During a Web Accessibility Pass</h3>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Accessibility audit focus areas">
+              <button
+                type="button"
+                data-audit-btn="0"
+                aria-pressed="true"
+                class="audit-btn rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition"
+              >
+                NVDA &amp; ARIA
+              </button>
+              <button
+                type="button"
+                data-audit-btn="1"
+                aria-pressed="false"
+                class="audit-btn rounded-xl border border-slate-700 bg-panelRaised px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400"
+              >
+                Keyboard &amp; Focus
+              </button>
+              <button
+                type="button"
+                data-audit-btn="2"
+                aria-pressed="false"
+                class="audit-btn rounded-xl border border-slate-700 bg-panelRaised px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400"
+              >
+                Structure &amp; Forms
+              </button>
+            </div>
+          </div>
+
+          <div id="auditDetailPanel" class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <h4 id="auditTitle" class="text-lg font-bold text-white">NVDA Screen Reader &amp; ARIA Accuracy</h4>
+              <p id="auditSummary" class="mt-2 text-sm leading-relaxed text-slate-300">
+                Ensuring custom widgets, buttons, toggles, and dynamic alerts communicate accurate roles, states, and labels to NVDA without redundant noise.
+              </p>
+            </div>
+            <ul id="auditPoints" class="space-y-2.5 text-sm text-slate-200 lg:col-span-7">
+              <li class="flex items-start gap-2.5">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                <span>Checks whether interactive controls announce clear names, roles, and states (such as expanded/collapsed or selected).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                <span>Tests live status messages and form validation feedback so critical updates are never missed silently.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                <span>Flags broken or over-engineered ARIA attributes where clean native HTML works more reliably.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authorship & Creative Work Section -->
+    <section id="authorship" aria-labelledby="authorship-heading" class="border-b border-slate-800 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Authorship &amp; Creative Work</p>
+          <h2 id="authorship-heading" class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            Writing books that endure—led by &ldquo;The Night Before the Dawn.&rdquo;
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-slate-200">
+            Alongside technology and accessibility testing, I am an author writing different books—exploring perseverance, inner strength, human transformation, and the moments right before breakthrough.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Spotlight on "The Night Before the Dawn" -->
+          <article class="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-lg bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+                Signature Book
+              </span>
+              <span class="text-xs font-medium text-slate-300">By Markson Oleserian</span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-white sm:text-3xl">
+              &ldquo;The Night Before the Dawn&rdquo;
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+              <em>The Night Before the Dawn</em> centers on the season of waiting, pressure, and quiet preparation that comes before new light breaks. It speaks to anyone navigating uncertainty, building resilience, and holding onto purpose when results are still forming out of sight.
+            </p>
+
+            <!-- Interactive Passage Switcher -->
+            <div class="mt-6 rounded-2xl border border-slate-800 bg-canvas p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Book Passage</span>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Book passages">
+                  <button
+                    type="button"
+                    data-passage-btn="0"
+                    aria-pressed="true"
+                    class="passage-btn rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition"
+                  >
+                    Passage 1
+                  </button>
+                  <button
+                    type="button"
+                    data-passage-btn="1"
+                    aria-pressed="false"
+                    class="passage-btn rounded-lg border border-slate-700 bg-panelRaised px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400"
+                  >
+                    Passage 2
+                  </button>
+                  <button
+                    type="button"
+                    data-passage-btn="2"
+                    aria-pressed="false"
+                    class="passage-btn rounded-lg border border-slate-700 bg-panelRaised px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400"
+                  >
+                    Passage 3
+                  </button>
+                </div>
+              </div>
+
+              <blockquote id="passageQuote" class="mt-4 font-serif text-lg leading-relaxed text-white">
+                &ldquo;The darkest part of the night is not a sentence of defeat; it is often the final stretch before everything shifts toward morning.&rdquo;
+              </blockquote>
+              <p id="passageTheme" class="mt-2.5 text-xs text-slate-300">
+                Theme: Endurance and faith during difficult seasons.
+              </p>
+            </div>
+          </article>
+
+          <!-- Additional Books & Writing Projects -->
+          <div class="flex flex-col justify-between gap-6 lg:col-span-5">
+            <article class="surface-card rounded-2xl p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ongoing Catalog</span>
+              <h3 class="mt-2 text-xl font-bold text-white">Writing Different Books</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                My writing spans multiple books and creative works—blending reflective storytelling, life lessons, personal growth, and bold perspectives that challenge readers to stay focused and keep moving forward.
+              </p>
+            </article>
+
+            <article class="surface-card rounded-2xl p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Creative &amp; Editorial</span>
+              <h3 class="mt-2 text-xl font-bold text-white">Essays, Chapters &amp; Collaborations</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                Open to literary discussions, book features, co-writing or editorial collaborations, and conversations around resilience, education in Kenya, and accessible technology.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" aria-labelledby="contact-heading" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <!-- Direct Contact Details -->
+          <div class="space-y-6 lg:col-span-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Contact</p>
+              <h2 id="contact-heading" class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+                Connect with Markson Oleserian.
+              </h2>
+              <p class="mt-3 text-base leading-relaxed text-slate-200">
+                Reach out directly by email or phone for NVDA web accessibility testing, technology collaborations, book inquiries around <em>The Night Before the Dawn</em>, or new opportunities.
+              </p>
+            </div>
+
+            <!-- Email Card -->
+            <div class="surface-card rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Address</p>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href="mailto:oleserianmarkson@gmail.com"
+                  class="break-all text-sm font-bold text-amber-300 underline decoration-amber-400/60 underline-offset-4 hover:text-amber-200 sm:text-base"
+                >
+                  oleserianmarkson@gmail.com
+                </a>
+                <button
+                  id="copyEmailBtn"
+                  type="button"
+                  class="rounded-xl border border-slate-600 bg-panelRaised px-3.5 py-2 text-xs font-bold text-white transition hover:border-amber-400 hover:text-amber-300"
+                >
+                  Copy Email
+                </button>
+              </div>
+              <p id="emailCopyStatus" role="status" aria-live="polite" class="mt-2 min-h-[1.25rem] text-xs font-medium text-emerald-300"></p>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="surface-card rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Phone Number</p>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href="tel:+254140270919"
+                  class="text-base font-bold text-amber-300 underline decoration-amber-400/60 underline-offset-4 hover:text-amber-200"
+                >
+                  +254140270919
+                </a>
+                <button
+                  id="copyPhoneBtn"
+                  type="button"
+                  class="rounded-xl border border-slate-600 bg-panelRaised px-3.5 py-2 text-xs font-bold text-white transition hover:border-amber-400 hover:text-amber-300"
+                >
+                  Copy Number
+                </button>
+              </div>
+              <p id="phoneCopyStatus" role="status" aria-live="polite" class="mt-2 min-h-[1.25rem] text-xs font-medium text-emerald-300"></p>
+            </div>
+          </div>
+
+          <!-- Accessible Contact Inquiry Form -->
+          <div class="lg:col-span-7">
+            <div class="surface-card rounded-3xl p-6 sm:p-8">
+              <h3 class="text-xl font-bold text-white">Send an Inquiry</h3>
+              <p class="mt-1 text-sm text-slate-300">
+                Complete the form below to open a pre-filled email to <strong class="text-white">oleserianmarkson@gmail.com</strong> or copy your message draft.
+              </p>
+
+              <form id="inquiryForm" class="mt-6 space-y-4" novalidate>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-200">
+                      Your Name *
+                    </label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      autocomplete="name"
+                      required
+                      placeholder="Your name"
+                      class="mt-1.5 w-full rounded-xl border border-slate-600 bg-canvas px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-amber-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="replyEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-200">
+                      Your Email *
+                    </label>
+                    <input
+                      id="replyEmail"
+                      name="replyEmail"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      placeholder="you@example.com"
+                      class="mt-1.5 w-full rounded-xl border border-slate-600 bg-canvas px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-amber-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="subjectArea" class="block text-xs font-bold uppercase tracking-wider text-slate-200">
+                    Subject
+                  </label>
+                  <select
+                    id="subjectArea"
+                    name="subjectArea"
+                    class="mt-1.5 w-full rounded-xl border border-slate-600 bg-canvas px-4 py-3 text-sm text-white focus:border-amber-400"
+                  >
+                    <option value="NVDA Web Accessibility Testing &amp; Tech">NVDA Web Accessibility Testing &amp; Tech</option>
+                    <option value="Books &amp; Writing (&ldquo;The Night Before the Dawn&rdquo;)">Books &amp; Writing (&ldquo;The Night Before the Dawn&rdquo;)</option>
+                    <option value="Collaboration, Study &amp; Opportunities">Collaboration, Study &amp; Opportunities</option>
+                    <option value="General Message">General Message</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="messageBody" class="block text-xs font-bold uppercase tracking-wider text-slate-200">
+                    Message *
+                  </label>
+                  <textarea
+                    id="messageBody"
+                    name="messageBody"
+                    rows="4"
+                    required
+                    placeholder="Write your message for Markson..."
+                    class="mt-1.5 w-full rounded-xl border border-slate-600 bg-canvas px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-amber-400"
+                  ></textarea>
+                </div>
+
+                <!-- On-page accessible status message box -->
+                <div
+                  id="formFeedback"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden rounded-xl border px-4 py-3 text-sm font-medium"
+                ></div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+                  >
+                    Open Email Client
+                  </button>
+                  <button
+                    id="copyMessageBtn"
+                    type="button"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-panelRaised px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-400 hover:text-amber-300"
+                  >
+                    Copy Message Text
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Footer -->
+  <footer class="border-t border-slate-800 bg-canvas py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-slate-300 sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <p>
+        &copy; <span id="yearSpan">2026</span> <strong class="font-semibold text-white">Markson Oleserian</strong>. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#about" class="hover:text-amber-300 hover:underline">About</a>
+        <a href="#technology" class="hover:text-amber-300 hover:underline">Tech &amp; NVDA</a>
+        <a href="#authorship" class="hover:text-amber-300 hover:underline">Authorship</a>
+        <a href="mailto:oleserianmarkson@gmail.com" class="text-amber-300 hover:underline">oleserianmarkson@gmail.com</a>
+        <a href="tel:+254140270919" class="text-amber-300 hover:underline">+254140270919</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Update copyright year cleanly
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) {
+        yearSpan.textContent = String(new Date().getFullYear());
+      }
+
+      // Mobile menu toggle with aria-expanded and label updates
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      const mobileMenuLabel = document.getElementById('mobileMenuLabel');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMenuOpen(open) {
+        if (!mobileMenuBtn || !mobileNav) return;
+        mobileNav.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (mobileMenuLabel) mobileMenuLabel.textContent = open ? 'Close' : 'Menu';
+        if (menuIconOpen) menuIconOpen.classList.toggle('hidden', open);
+        if (menuIconClose) menuIconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMenuOpen(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      // Interactive audit checklist switcher for tech teams
+      const auditAreas = [
+        {
+          title: 'NVDA Screen Reader & ARIA Accuracy',
+          summary:
+            'Ensuring custom widgets, buttons, toggles, and dynamic alerts communicate accurate roles, states, and labels to NVDA without redundant noise.',
+          points: [
+            'Checks whether interactive controls announce clear names, roles, and states (such as expanded/collapsed or selected).',
+            'Tests live status messages and form validation feedback so critical updates are never missed silently.',
+            'Flags broken or over-engineered ARIA attributes where clean native HTML works more reliably.',
+          ],
+        },
+        {
+          title: 'Keyboard-Only Navigation & Focus Clarity',
+          summary:
+            'Walking through every workflow using the keyboard alone to verify smooth tab order, clear focus visibility, and zero keyboard traps.',
+          points: [
+            'Tests dialogs, dropdowns, menus, and custom controls with Tab, Shift+Tab, Enter, Space, and Escape keys.',
+            'Confirms focus stays logical and visible when modals open or close and when content updates.',
+            'Verifies skip-to-content links and predictable focus movement across page sections.',
+          ],
+        },
+        {
+          title: 'Page Structure, Headings & Accessible Forms',
+          summary:
+            'Checking how easily screen reader users orient themselves, navigate by landmarks and headings, and complete forms without friction.',
+          points: [
+            'Reviews heading levels and landmark regions so users can jump straight to main content or key sections.',
+            'Checks explicit label associations, clear field instructions, and helpful error recovery on forms.',
+            'Provides clear, actionable findings so developers can fix root causes efficiently.',
+          ],
+        },
+      ];
+
+      const auditBtns = document.querySelectorAll('.audit-btn');
+      const auditTitle = document.getElementById('auditTitle');
+      const auditSummary = document.getElementById('auditSummary');
+      const auditPoints = document.getElementById('auditPoints');
+
+      auditBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const index = Number(btn.getAttribute('data-audit-btn'));
+          const data = auditAreas[index];
+          if (!data || !auditTitle || !auditSummary || !auditPoints) return;
+
+          auditBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-amber-400', 'text-slate-950', 'font-bold');
+            b.classList.add('border', 'border-slate-700', 'bg-panelRaised', 'text-slate-200', 'font-semibold');
+          });
+
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('border', 'border-slate-700', 'bg-panelRaised', 'text-slate-200', 'font-semibold');
+          btn.classList.add('bg-amber-400', 'text-slate-950', 'font-bold');
+
+          auditTitle.textContent = data.title;
+          auditSummary.textContent = data.summary;
+
+          auditPoints.innerHTML = '';
+          data.points.forEach(function (pt) {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+
+            const dot = document.createElement('span');
+            dot.setAttribute('aria-hidden', 'true');
+            dot.className = 'mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400';
+
+            const text = document.createElement('span');
+            text.textContent = pt;
+
+            li.appendChild(dot);
+            li.appendChild(text);
+            auditPoints.appendChild(li);
+          });
+        });
+      });
+
+      // Interactive book passage switcher for "The Night Before the Dawn"
+      const passages = [
+        {
+          quote:
+            '\u201CThe darkest part of the night is not a sentence of defeat; it is often the final stretch before everything shifts toward morning.\u201D',
+          theme: 'Theme: Endurance and faith during difficult seasons.',
+        },
+        {
+          quote:
+            '\u201CReal focus does not panic when progress looks quiet; it keeps building steady habits until opportunity meets preparation.\u201D',
+          theme: 'Theme: Discipline, focus, and readiness.',
+        },
+        {
+          quote:
+            '\u201CWhen you carry your story with honesty and courage, every challenge becomes fuel for the road ahead.\u201D',
+          theme: 'Theme: Turning lived experience into forward momentum.',
+        },
+      ];
+
+      const passageBtns = document.querySelectorAll('.passage-btn');
+      const passageQuote = document.getElementById('passageQuote');
+      const passageTheme = document.getElementById('passageTheme');
+
+      passageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const index = Number(btn.getAttribute('data-passage-btn'));
+          const item = passages[index];
+          if (!item || !passageQuote || !passageTheme) return;
+
+          passageBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-amber-400', 'text-slate-950', 'font-bold');
+            b.classList.add('border', 'border-slate-700', 'bg-panelRaised', 'text-slate-200', 'font-semibold');
+          });
+
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('border', 'border-slate-700', 'bg-panelRaised', 'text-slate-200', 'font-semibold');
+          btn.classList.add('bg-amber-400', 'text-slate-950', 'font-bold');
+
+          passageQuote.textContent = item.quote;
+          passageTheme.textContent = item.theme;
+        });
+      });
+
+      // Clipboard helper compatible with restricted frames and standard browsers
+      function copyValue(value, onOk, onFail) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = value;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          if (ok) {
+            onOk();
+          } else {
+            onFail();
+          }
+        } catch (err) {
+          onFail();
+        }
+      }
+
+      const emailAddress = 'oleserianmarkson@gmail.com';
+      const phoneNumber = '+254140270919';
+
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const emailCopyStatus = document.getElementById('emailCopyStatus');
+      if (copyEmailBtn && emailCopyStatus) {
+        copyEmailBtn.addEventListener('click', function () {
+          copyValue(
+            emailAddress,
+            function () {
+              emailCopyStatus.textContent = 'Copied ' + emailAddress + ' to clipboard.';
+            },
+            function () {
+              emailCopyStatus.textContent = 'Email: ' + emailAddress;
+            }
+          );
+        });
+      }
+
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      const phoneCopyStatus = document.getElementById('phoneCopyStatus');
+      if (copyPhoneBtn && phoneCopyStatus) {
+        copyPhoneBtn.addEventListener('click', function () {
+          copyValue(
+            phoneNumber,
+            function () {
+              phoneCopyStatus.textContent = 'Copied ' + phoneNumber + ' to clipboard.';
+            },
+            function () {
+              phoneCopyStatus.textContent = 'Phone: ' + phoneNumber;
+            }
+          );
+        });
+      }
+
+      // Inquiry form validation and mailto / copy draft actions
+      const inquiryForm = document.getElementById('inquiryForm');
+      const formFeedback = document.getElementById('formFeedback');
+      const copyMessageBtn = document.getElementById('copyMessageBtn');
+
+      function showFeedback(text, isError) {
+        if (!formFeedback) return;
+        formFeedback.classList.remove(
+          'hidden',
+          'border-emerald-400/50',
+          'bg-emerald-400/10',
+          'text-emerald-200',
+          'border-rose-400/50',
+          'bg-rose-400/10',
+          'text-rose-200'
+        );
+        if (isError) {
+          formFeedback.classList.add('border-rose-400/50', 'bg-rose-400/10', 'text-rose-200');
+        } else {
+          formFeedback.classList.add('border-emerald-400/50', 'bg-emerald-400/10', 'text-emerald-200');
+        }
+        formFeedback.textContent = text;
+      }
+
+      function getFormValues() {
+        return {
+          name: (document.getElementById('fullName')?.value || '').trim(),
+          email: (document.getElementById('replyEmail')?.value || '').trim(),
+          subject: (document.getElementById('subjectArea')?.value || 'Inquiry').trim(),
+          message: (document.getElementById('messageBody')?.value || '').trim(),
+        };
+      }
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const v = getFormValues();
+
+          if (!v.name || !v.email || !v.message) {
+            showFeedback('Please fill in your name, email address, and message.', true);
+            return;
+          }
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(v.email)) {
+            showFeedback('Please enter a valid email address so Markson can reply.', true);
+            return;
+          }
+
+          const mailSubject = encodeURIComponent(v.subject + ' \u2014 From ' + v.name);
+          const mailBody = encodeURIComponent(
+            'Name: ' + v.name + '\nEmail: ' + v.email + '\nSubject: ' + v.subject + '\n\n' + v.message
+          );
+
+          try {
+            window.location.href = 'mailto:' + emailAddress + '?subject=' + mailSubject + '&body=' + mailBody;
+            showFeedback(
+              'Opening your email client to ' + emailAddress + '. You can also use "Copy Message Text" if needed.',
+              false
+            );
+          } catch (err) {
+            showFeedback('Please send your message directly to ' + emailAddress + '.', false);
+          }
+        });
+      }
+
+      if (copyMessageBtn) {
+        copyMessageBtn.addEventListener('click', function () {
+          const v = getFormValues();
+          if (!v.message) {
+            showFeedback('Please type a message first so it can be copied.', true);
+            return;
+          }
+
+          const draft =
+            'To: ' + emailAddress + '\n' +
+            'Subject: ' + v.subject + '\n' +
+            'From: ' + (v.name || 'Visitor') + (v.email ? ' <' + v.email + '>' : '') + '\n\n' +
+            v.message;
+
+          copyValue(
+            draft,
+            function () {
+              showFeedback('Message copied to clipboard! Paste it into an email to ' + emailAddress + '.', false);
+            },
+            function () {
+              showFeedback('Unable to copy automatically. You can email ' + emailAddress + ' or call ' + phoneNumber + '.', true);
+            }
+          );
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
